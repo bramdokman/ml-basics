@@ -348,3 +348,44 @@ MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
+
+# Security scan reports and artifacts
+*-report.json
+*-report.txt
+*-report.xml
+safety-report.*
+bandit-report.*
+pip-audit-report.*
+security-scan-results/
+
+# Environment and secret files
+.env
+.env.*
+*.key
+*.pem
+*.cert
+secrets.yml
+secrets.yaml
+credentials.json
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# ML model files (if sensitive)
+*.h5
+*.pkl
+*.joblib
+saved_models/
+
+# Dataset files (if sensitive)
+data/*.csv
+data/*.json
+data/*.xlsx
+!data/sample_*.csv

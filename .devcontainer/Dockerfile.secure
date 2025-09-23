@@ -1,0 +1,75 @@
+#-------------------------------------------------------------------------------------------------------------
+# Copyright (c) Microsoft Corporation. All rights reserved.
+# Licensed under the MIT License. See https://go.microsoft.com/fwlink/?linkid=2090316 for license information.
+#-------------------------------------------------------------------------------------------------------------
+
+# SECURITY ENHANCED VERSION
+# Python Anaconda with security patches
+FROM continuumio/anaconda3:latest
+
+# Avoid warnings by switching to noninteractive
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Security: Run updates first
+RUN apt-get update && apt-get upgrade -y \
+    && apt-get -y install --no-install-recommends apt-utils dialog 2>&1
+
+# This Dockerfile adds a non-root user with sudo access. Use the "remoteUser"
+# property in devcontainer.json to use it. On Linux, the container user's GID/UIDs
+# will be updated to match your local UID/GID (when using the dockerFile property).
+# See https://aka.ms/vscode-remote/containers/non-root-user for details.
+ARG USERNAME=vscode
+ARG USER_UID=1000
+ARG USER_GID=$USER_UID
+
+# Copy environment.yml (if found) to a temp location so we update the environment. Also
+# copy "noop.txt" so the COPY instruction does not fail if no environment.yml exists.
+COPY environment.yml* .devcontainer/noop.txt /tmp/conda-tmp/
+
+# Configure apt and install packages
+RUN apt-get update \
+    && apt-get -y install git openssh-client less iproute2 procps lsb-release \
+    # Security: Update pip to latest version first
+    && pip install --upgrade pip setuptools wheel \
+    #
+    # Install Python Libraries with secure versions
+    && pip --disable-pip-version-check --no-cache-dir install jupyter>=1.0.0 \
+    && pip --disable-pip-version-check --no-cache-dir install matplotlib>=3.5.0 \
+    && pip --disable-pip-version-check --no-cache-dir install Pillow>=10.0.0 \
+    && pip --disable-pip-version-check --no-cache-dir install requests>=2.31.0 \
+    && pip --disable-pip-version-check --no-cache-dir install numpy>=1.24.0 \
+    && pip --disable-pip-version-check --no-cache-dir install pandas>=2.0.0 \
+    && pip --disable-pip-version-check --no-cache-dir install scikit-learn>=1.3.0 \
+    && pip --disable-pip-version-check --no-cache-dir install scikit-image>=0.21.0 \
+    && pip --disable-pip-version-check --no-cache-dir install scipy>=1.10.0 \
+    && pip --disable-pip-version-check --no-cache-dir install torch>=2.0.0 torchvision>=0.15.0 \
+    && pip --disable-pip-version-check --no-cache-dir install tensorflow>=2.13.0 \
+    #
+    # Install security tools
+    && pip --disable-pip-version-check --no-cache-dir install safety>=3.0.0 \
+    && pip --disable-pip-version-check --no-cache-dir install bandit>=1.7.0 \
+    && pip --disable-pip-version-check --no-cache-dir install pip-audit>=2.0.0 \
+    #
+    # Create a non-root user to use if preferred - see https://aka.ms/vscode-remote/containers/non-root-user.
+    && groupadd --gid $USER_GID $USERNAME \
+    && useradd -s /bin/bash --uid $USER_UID --gid $USER_GID -m $USERNAME \
+    # [Optional] Add sudo support for the non-root user
+    && apt-get install -y sudo \
+    && echo $USERNAME ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/$USERNAME\
+    && chmod 0440 /etc/sudoers.d/$USERNAME \
+    #
+    # Security: Remove unnecessary packages and clean up
+    && apt-get autoremove -y \
+    && apt-get clean -y \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -rf /tmp/* \
+    && rm -rf /var/tmp/*
+
+# Security: Set secure file permissions
+RUN chmod 700 /root
+
+# Switch back to dialog for any ad-hoc use of apt-get
+ENV DEBIAN_FRONTEND=dialog
+
+# Security: Use non-root user by default
+USER $USERNAME

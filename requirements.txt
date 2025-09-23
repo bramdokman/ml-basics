@@ -1,0 +1,15 @@
+# Machine Learning and Data Science Dependencies
+# Generated from Dockerfile for security scanning
+
+jupyter
+matplotlib
+pillow
+requests
+numpy
+pandas
+scikit-learn
+scikit-image
+scipy
+torch==1.6.0
+torchvision==0.7.0
+tensorflow
