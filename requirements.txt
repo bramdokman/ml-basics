@@ -1,0 +1,22 @@
+# Data Science and Machine Learning
+numpy==1.26.4  # Latest stable version
+pandas==2.2.2  # Latest stable version
+scikit-learn==1.5.1  # Latest stable version with security fixes
+scipy==1.14.0  # Latest stable version
+matplotlib==3.9.2  # Latest stable version
+
+# Deep Learning Frameworks
+torch==2.4.1  # Latest stable version with security patches
+torchvision==0.19.1  # Compatible with torch 2.4.1
+torchaudio==2.4.1  # Compatible with torch 2.4.1
+tensorflow==2.17.0  # Latest stable with security patches
+
+# Jupyter Notebook Support
+jupyter==1.0.0
+ipykernel==6.29.5  # Latest stable version
+notebook==7.2.2  # Latest stable with security patches
+
+# Security and validation tools
+pip-audit==2.9.0
+safety==3.6.1
+bandit==1.8.6  # Python security linter

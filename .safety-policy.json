@@ -1,0 +1,36 @@
+{
+  "version": "3.0",
+  "project": {
+    "id": "ml-basics",
+    "name": "ML Basics Tutorial Repository"
+  },
+  "security": {
+    "ignore-unpinned-requirements": false,
+    "ignore-cvss-severity-below": 4.0,
+    "ignore-cvss-unknown-severity": false,
+    "continue-on-vulnerability-error": false
+  },
+  "policy": {
+    "vulnerabilities": {
+      "check-vulnerabilities": true,
+      "vulnerabilities-ignore-list": [],
+      "vulnerabilities-allowed-list": []
+    },
+    "licenses": {
+      "check-licenses": false
+    }
+  },
+  "alerts": {
+    "slack": null,
+    "email": null
+  },
+  "ignore": {
+    "environments": ["development", "testing"],
+    "vulnerabilities": [],
+    "packages": []
+  },
+  "fix": {
+    "auto-fix-enabled": false,
+    "auto-update-enabled": false
+  }
+}

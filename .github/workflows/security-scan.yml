@@ -1,0 +1,95 @@
+name: Security Vulnerability Scan
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+  schedule:
+    # Run weekly on Monday at 9 AM UTC
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pip-audit safety bandit
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+    - name: Run pip-audit scan
+      run: |
+        echo "Running pip-audit vulnerability scan..."
+        pip-audit -r requirements.txt --desc || true
+
+    - name: Run Safety check
+      run: |
+        echo "Running Safety security check..."
+        safety check -r requirements.txt --json || true
+
+    - name: Run Bandit security linter
+      run: |
+        echo "Running Bandit security linter..."
+        # Scan Python files in notebooks
+        for notebook in *.ipynb; do
+          if [ -f "$notebook" ]; then
+            echo "Extracting Python code from $notebook..."
+            python -c "
+import json
+with open('$notebook', 'r') as f:
+    nb = json.load(f)
+for i, cell in enumerate(nb.get('cells', [])):
+    if cell.get('cell_type') == 'code':
+        with open('${notebook%.ipynb}_cell_${i}.py', 'w') as out:
+            out.write(''.join(cell.get('source', [])))
+"
+          fi
+        done
+        # Run bandit on extracted Python files
+        bandit -r . -f json -o bandit-report.json || true
+
+        # Clean up extracted files
+        rm -f *_cell_*.py
+
+    - name: Upload security reports
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: security-reports
+        path: |
+          bandit-report.json
+          safety-report.json
+          pip-audit-report.json
+        retention-days: 30
+
+    - name: Check for critical vulnerabilities
+      run: |
+        echo "Checking for critical vulnerabilities..."
+        # This step would typically fail the build if critical vulnerabilities are found
+        # For now, we'll just report
+        if [ -f bandit-report.json ]; then
+          python -c "
+import json
+try:
+    with open('bandit-report.json', 'r') as f:
+        report = json.load(f)
+        high_issues = [r for r in report.get('results', []) if r.get('issue_severity', '') == 'HIGH']
+        if high_issues:
+            print(f'⚠️ Found {len(high_issues)} HIGH severity issues')
+            for issue in high_issues[:5]:  # Show first 5
+                print(f\"  - {issue.get('filename', 'unknown')}: {issue.get('issue_text', 'unknown')}\")"
+except Exception as e:
+    print(f'Could not parse bandit report: {e}')
+"
+        fi

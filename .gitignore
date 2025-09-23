@@ -348,3 +348,111 @@ MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
+
+# ========================================
+# Python & ML-Basics Specific
+# ========================================
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints
+
+# Python
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# Security and sensitive files
+*.key
+*.pem
+*.crt
+*.p12
+.secrets/
+credentials.json
+config.secret.json
+*.secret
+*.private
+.env.*
+*.env
+
+# Security scan reports
+security-report.json
+bandit-report.json
+safety-report.json
+pip-audit-report.json
+vulnerability-report.*
+
+# Model files (can be large)
+*.h5
+*.pkl
+*.pickle
+*.joblib
+*.sav
+*.model
+*.pt
+*.pth
+*.onnx
+
+# Data files (potentially sensitive)
+*.db
+*.sqlite
+*.sqlite3
+data/real_penguins.csv
+data/private/
+data/sensitive/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# PyCharm
+*.iml
+.idea/
+
+# Spyder
+.spyderproject
+.spyproject
+
+# Rope
+.ropeproject
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/

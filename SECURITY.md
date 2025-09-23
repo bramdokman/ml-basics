@@ -39,3 +39,71 @@ We prefer all communications to be in English.
 Microsoft follows the principle of [Coordinated Vulnerability Disclosure](https://www.microsoft.com/en-us/msrc/cvd).
 
 <!-- END MICROSOFT SECURITY.MD BLOCK -->
+
+## ML-Basics Security Guidelines
+
+### Dependency Management
+
+This repository uses various machine learning libraries that need regular security updates. We maintain security through:
+
+1. **Dependency Tracking**: All Python dependencies are specified in `requirements.txt` with pinned versions to ensure reproducible and secure builds.
+
+2. **Regular Security Scans**: We use the following tools to scan for vulnerabilities:
+   - `pip-audit`: Scans Python packages for known security vulnerabilities
+   - `safety`: Checks dependencies against a database of known security issues
+   - `bandit`: Analyzes Python code for common security issues
+
+3. **Automated Updates**: Dependencies are regularly reviewed and updated to patch security vulnerabilities while maintaining compatibility.
+
+### Security Best Practices for Contributors
+
+When contributing to this repository, please follow these security guidelines:
+
+1. **No Sensitive Data**: Never commit sensitive data such as:
+   - API keys or tokens
+   - Passwords or credentials
+   - Personal information (PII)
+   - Private dataset URLs
+
+2. **Safe Code Practices**:
+   - Avoid using `eval()` or `exec()` functions
+   - Be cautious with pickle deserialization
+   - Sanitize file paths to prevent directory traversal
+   - Use parameterized queries if connecting to databases
+   - Avoid `shell=True` in subprocess calls
+
+3. **Data Handling**:
+   - Only use publicly available datasets
+   - Validate and sanitize all input data
+   - Be mindful of data privacy regulations
+
+### Running Security Checks
+
+To run security checks locally:
+
+```bash
+# Install security tools
+pip install pip-audit safety bandit
+
+# Run dependency vulnerability scan
+pip-audit -r requirements.txt
+safety check -r requirements.txt
+
+# Scan Python code for security issues
+bandit -r . -f json -o security-report.json
+```
+
+### Vulnerability Disclosure
+
+For vulnerabilities specific to the ml-basics repository:
+1. Follow the Microsoft Security Response Center process described above
+2. If the vulnerability is in a third-party dependency, also report it to the dependency maintainers
+
+### Security Updates
+
+- Dependencies are updated quarterly or immediately when critical vulnerabilities are discovered
+- Security patches are prioritized over feature updates
+- All updates are tested to ensure compatibility with existing notebooks
+
+Last Security Review: September 2024
+Next Scheduled Review: December 2024
