@@ -3,6 +3,25 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+# Security and Sensitive Files
+.env
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+credentials.json
+secrets.json
+config.json
+security_report.json
+bandit-report.json
+safety-report.json
+
+# API Keys and Tokens
+*_api_key*
+*_secret*
+*token*
+
 # User-specific files
 *.rsuser
 *.suo

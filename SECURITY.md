@@ -39,3 +39,65 @@ We prefer all communications to be in English.
 Microsoft follows the principle of [Coordinated Vulnerability Disclosure](https://www.microsoft.com/en-us/msrc/cvd).
 
 <!-- END MICROSOFT SECURITY.MD BLOCK -->
+
+## Additional Security Guidelines for ml-basics
+
+### Dependency Management
+
+- **Regular Updates**: All dependencies should be updated to their latest stable versions quarterly
+- **Security Scanning**: Run `python security_scan.py` before each commit
+- **Requirements File**: Keep `requirements.txt` updated with minimum secure versions
+- **Virtual Environments**: Always use virtual environments for isolation
+
+### Code Security Practices
+
+#### Jupyter Notebooks
+- Avoid using dangerous functions like `eval()`, `exec()`, or `compile()`
+- Validate all user inputs before processing
+- Use secure random number generation for any cryptographic operations
+- Clear output cells containing sensitive data before committing
+
+#### Data Handling
+- Never commit datasets containing personally identifiable information (PII)
+- Use environment variables for API keys and credentials
+- Implement proper access controls for sensitive operations
+- Sanitize file paths and inputs to prevent path traversal attacks
+
+### Security Tools Configuration
+
+- **Bandit**: Python security linter configured via `.bandit` file
+- **Safety**: Checks Python dependencies for known security vulnerabilities
+- **Security Scanner**: Custom scanner in `security_scan.py` for project-specific checks
+
+### Vulnerability Response
+
+1. **Detection**: Run security scans regularly
+2. **Assessment**: Evaluate severity and impact
+3. **Remediation**: Apply fixes prioritizing high-severity issues
+4. **Verification**: Re-run scans to confirm fixes
+5. **Documentation**: Update this file with new security measures
+
+### Recommended Security Headers for Web Applications
+
+If deploying notebooks as web applications, implement these security headers:
+- Content-Security-Policy
+- X-Content-Type-Options: nosniff
+- X-Frame-Options: DENY
+- X-XSS-Protection: 1; mode=block
+- Strict-Transport-Security
+
+### Security Checklist
+
+Before committing code:
+- [ ] Run `python security_scan.py`
+- [ ] Update dependencies to latest secure versions
+- [ ] Remove any hardcoded credentials or API keys
+- [ ] Clear sensitive output from notebooks
+- [ ] Validate all user inputs
+- [ ] Review code for dangerous functions
+
+### Contact for Security Issues
+
+For security issues specific to this repository's code (not Microsoft products):
+- Create a private security advisory in this repository
+- Or email the maintainers directly with encrypted communication when possible

@@ -1,0 +1,28 @@
+Please complete the following task in the current directory:
+
+Task ID: 8c044ca4
+Title: Security Vulnerability Scan - ml-basics
+
+# Task: Security Vulnerability Scan - ml-basics
+
+## Description
+Scan ml-basics for security vulnerabilities and fix critical issues
+
+## Requirements
+- Run security scan
+- Fix critical vulnerabilities
+- Update dependencies
+- Add security policies
+
+
+Instructions:
+1. Analyze the codebase to understand the current structure
+2. Implement ALL requirements listed above
+3. Create or modify files as needed
+4. Ensure your changes are working correctly
+5. Use git to commit your changes with a descriptive message
+
+IMPORTANT: You must ACTUALLY implement the changes - create files, write code, make modifications. Do NOT just analyze or describe what should be done. Take real actions using your tools.
+
+Current directory: /tmp/aca-workspaces/8c044ca4_20dfbd73/ml-basics
+Branch: aca/8c044ca4
